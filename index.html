@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TeamAICoder","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/teamaicoder/teamai-desktop","url":"https://teamaicoder.com/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TeamAICoder","applicationCategory":"DeveloperApplication","operatingSystem":"macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/teamaicoder/teamai-desktop","url":"https://teamaicoder.com/"}
 </script>
 <style>
 :root {
@@ -391,7 +391,7 @@ footer { padding: 110px 0 50px; }
       <h1>All your projects. <span class="hl">One bench.</span></h1>
       <p class="lede">TeamAICoder is a desktop workbench for running <strong>lots of software projects at once</strong>, with AI coding agents doing the building and you doing the steering.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="hero-dl" href="#download"><svg aria-hidden="true"><use href="#i-dl"/></svg><span><span id="hero-dl-label">Download</span><small id="hero-dl-sub">macOS · Windows</small></span></a>
+        <a class="btn btn-primary" id="hero-dl" href="#download"><svg aria-hidden="true"><use href="#i-dl"/></svg><span><span id="hero-dl-label">Get TeamAICoder</span><small id="hero-dl-sub">Coming soon · macOS 12+</small></span></a>
         <a class="btn btn-ghost" href="https://github.com/teamaicoder/teamai-desktop"><svg aria-hidden="true"><use href="#i-gh"/></svg>Star on GitHub</a>
       </div>
       <p class="cta-note">Bring your own agent: Claude Code, Codex, or any command-line tool.</p>
@@ -566,7 +566,7 @@ footer { padding: 110px 0 50px; }
   <section class="wrap reveal" id="roadmap">
     <div class="kicker">Honest status</div>
     <h2>Early, useful, moving fast.</h2>
-    <p class="sub">TeamAICoder is used every day on macOS. Windows builds are a preview. Here's where it's heading.</p>
+    <p class="sub">TeamAICoder is used every day on macOS. Windows builds are planned. Here's where it's heading.</p>
     <div class="ticket">
       <div>
         <h3>Now <span class="tag c-g">shipping</span></h3>
@@ -605,20 +605,16 @@ footer { padding: 110px 0 50px; }
         <div class="plat-head"><svg aria-hidden="true"><use href="#i-apple"/></svg><h3>macOS</h3><span class="badge supported">Supported</span></div>
         <p>macOS 12 or later. The main platform: everything on this page works here.</p>
         <div class="links">
-          <a class="btn btn-primary" id="dl-mac-arm" href="https://github.com/teamaicoder/teamai-desktop/releases"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Apple silicon<small>.dmg · M1 and later</small></span></a>
-          <a class="btn btn-ghost" id="dl-mac-x64" href="https://github.com/teamaicoder/teamai-desktop/releases"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Intel<small>.dmg</small></span></a>
+          <a class="btn btn-primary" id="dl-mac-arm" href="https://github.com/teamaicoder/teamai-desktop"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Apple silicon<small>Coming soon · M1 and later</small></span></a>
+          <a class="btn btn-ghost" id="dl-mac-x64" href="https://github.com/teamaicoder/teamai-desktop"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Intel<small>Coming soon</small></span></a>
         </div>
       </div>
       <div class="plat" id="plat-win">
-        <div class="plat-head"><svg aria-hidden="true"><use href="#i-win"/></svg><h3>Windows</h3><span class="badge preview">Preview</span></div>
-        <p>Windows 10 or later, x64 or Arm. Terminals, editors and browser tabs work. Some extras, such as opening pages from a terminal, are macOS-only for now.</p>
-        <div class="links">
-          <a class="btn btn-primary" id="dl-win" href="https://github.com/teamaicoder/teamai-desktop/releases"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Windows x64<small>.exe · Intel and AMD</small></span></a>
-          <a class="btn btn-ghost" id="dl-win-arm" href="https://github.com/teamaicoder/teamai-desktop/releases"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Windows on Arm<small>.exe · Snapdragon</small></span></a>
-        </div>
+        <div class="plat-head"><svg aria-hidden="true"><use href="#i-win"/></svg><h3>Windows</h3><span class="badge preview">Planned</span></div>
+        <p>Not ready yet. Watch <a href="https://github.com/teamaicoder/teamai-desktop">the repo on GitHub</a> to hear when the first Windows build is out.</p>
       </div>
     </div>
-    <p class="ver" id="ver" style="margin-top:16px">All releases are on <a href="https://github.com/teamaicoder/teamai-desktop/releases">GitHub</a>.</p>
+    <p class="ver" id="ver" style="margin-top:16px">The first signed Mac build is coming soon. Until then, <a href="#download">build from source</a> below, or watch <a href="https://github.com/teamaicoder/teamai-desktop">the repo on GitHub</a>.</p>
     <div class="source" aria-label="Build from source">
       <div class="c"># Or build from source (Node.js 20+)</div>
       <div><span class="p">$ </span>git clone https://github.com/teamaicoder/teamai-desktop.git</div>
@@ -705,11 +701,11 @@ footer { padding: 110px 0 50px; }
 
   /* ---- downloads: OS detection + latest release assets ---- */
   const ua = navigator.userAgent;
-  const os = /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : null;
+  const os = /Mac/i.test(ua) ? 'mac' : null;
   const heroLabel = document.getElementById('hero-dl-label');
   const heroSub = document.getElementById('hero-dl-sub');
-  if (os === 'mac') { document.getElementById('plat-mac').classList.add('mine'); heroLabel.textContent = 'Download for Mac'; heroSub.textContent = 'Free · macOS 12+'; }
-  if (os === 'win') { document.getElementById('plat-win').classList.add('mine'); heroLabel.textContent = 'Download for Windows'; heroSub.textContent = 'Free · preview build'; }
+  if (os === 'mac') { document.getElementById('plat-mac').classList.add('mine'); heroLabel.textContent = 'TeamAICoder for Mac'; heroSub.textContent = 'Coming soon · macOS 12+'; }
+  
 
   const set = (id, url) => { if (url) document.getElementById(id).href = url; };
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
@@ -719,18 +715,16 @@ footer { padding: 110px 0 50px; }
       const find = re => (assets.find(a => re.test(a.name)) || {}).browser_download_url;
       const macArm = find(/(arm64|universal).*\.dmg$/i) || find(/\.dmg$/i);
       const macX64 = find(/(x64|universal).*\.dmg$/i) || find(/^(?!.*arm64).*\.dmg$/i);
-      const winArm = find(/arm64.*\.exe$/i);
-      const win = find(/(x64|ia32).*\.exe$/i) || find(/^(?!.*arm64).*\.exe$/i);
-      set('dl-mac-arm', macArm); set('dl-mac-x64', macX64); set('dl-win', win); set('dl-win-arm', winArm);
-      const hero = document.getElementById('hero-dl');
-      if (os === 'mac' && macArm) hero.href = macArm;
-      if (os === 'win' && win) hero.href = win;
+      set('dl-mac-arm', macArm); set('dl-mac-x64', macX64);
+      const ready = (id, label) => { const a = document.getElementById(id); if (a.href.endsWith('.dmg')) a.querySelector('small').textContent = label; };
+      ready('dl-mac-arm', '.dmg · M1 and later'); ready('dl-mac-x64', '.dmg');
+      if (macArm) { heroSub.textContent = 'Free · macOS 12+'; if (os === 'mac') heroLabel.textContent = 'Download for Mac'; }
       const v = document.getElementById('ver');
       const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
       v.innerHTML = `Latest: <a href="${rel.html_url}">${rel.tag_name}</a>${date ? ' · ' + date : ''} · <a href="${RELEASES}">all releases</a>`;
     })
     .catch(() => {
-      document.getElementById('ver').innerHTML = `The first installers are on their way. Until then, <a href="#download">build from source</a> below, or watch <a href="${RELEASES}">releases on GitHub</a>.`;
+      /* no published release yet: keep the "coming soon" text */
     });
 })();
 </script>
